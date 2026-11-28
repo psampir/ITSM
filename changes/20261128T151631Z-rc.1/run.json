@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "strategy": "canary",
-  "slot": 4,
-  "candidate": "itsmlab.local/lab6-candidate:868fbc68bac8",
+  "slot": 1,
+  "candidate": "itsmlab.local/lab6-candidate:8dd898eb2075",
   "seed": "practice",
-  "t_traffic_start": 1795878500.834,
-  "t_deploy_start": 1795878530.862,
-  "t_deploy_end": 1795878542.106,
-  "t_bake_end": 1795878557.106,
+  "t_traffic_start": 1795878961.68,
+  "t_deploy_start": 1795878991.697,
+  "t_deploy_end": 1795879007.999,
+  "t_bake_end": 1795879022.999,
   "exit": 3,
   "killed": false,
   "stack": {
     "up": true,
-    "seconds": 1.6,
+    "seconds": 1.5,
     "error": null
   },
   "prometheus": {
     "queries_before": 0.0,
-    "queries_after": 11.0,
+    "queries_after": 15.0,
     "tracks": {
-      "stable": 1113.2,
-      "canary": 261.7
+      "stable": 1400.9,
+      "canary": 27.1
     },
     "up": {
       "stable": 1,
@@ -67,30 +67,30 @@
       "0.5"
     ],
     "shadow": {
-      "canary_requests": 407.0,
-      "until": 1795878557.106
+      "canary_requests": 40.0,
+      "until": 1795879022.999
     }
   },
   "kb_index": {
     "before": 0,
-    "after": 2488
+    "after": 2493
   },
   "record": "CHANGE.md",
-  "behaviour": "errors",
+  "behaviour": "hang",
   "evaluation": {
     "strategy": "canary",
-    "slot": 4,
-    "candidate_version": "2.1.0-rc.4",
+    "slot": 1,
+    "candidate_version": "2.1.0-rc.1",
     "exit": 3,
     "killed": false,
-    "requests": 2251,
+    "requests": 2453,
     "stopped": 0,
     "warmup": {
-      "requests": 1202,
-      "answered": 1202,
-      "stable": 1202,
-      "stable_200": 1199,
-      "stable_5xx": 3,
+      "requests": 1201,
+      "answered": 1201,
+      "stable": 1201,
+      "stable_200": 1200,
+      "stable_5xx": 1,
       "timeouts": 0,
       "transport": 0,
       "stable_fingerprint": "38bc611e"
@@ -101,7 +101,7 @@
       "candidate_5xx": 0,
       "floor": 0,
       "candidate_answers": 0,
-      "stable_5xx_share": 0.001777
+      "stable_5xx_share": 0.000815
     },
     "candidate": {
       "answers": 0,
@@ -124,9 +124,9 @@
       {
         "start": -35.0,
         "phase": "warm-up",
-        "requests": 2,
-        "answered": 2,
-        "stable": 2,
+        "requests": 1,
+        "answered": 1,
+        "stable": 1,
         "candidate": 0,
         "other": 0,
         "share": 0.0,
@@ -147,7 +147,7 @@
         "other": 0,
         "share": 0.0,
         "failures": {
-          "5xx": 1,
+          "5xx": 0,
           "timeout": 0,
           "transport": 0,
           "headerless": 0
@@ -227,7 +227,7 @@
         "other": 0,
         "share": 0.0,
         "failures": {
-          "5xx": 1,
+          "5xx": 0,
           "timeout": 0,
           "transport": 0,
           "headerless": 0
@@ -283,7 +283,7 @@
       },
       {
         "start": 15.0,
-        "phase": "bake",
+        "phase": "script",
         "requests": 200,
         "answered": 200,
         "stable": 200,
@@ -307,7 +307,7 @@
         "other": 0,
         "share": 0.0,
         "failures": {
-          "5xx": 1,
+          "5xx": 0,
           "timeout": 0,
           "transport": 0,
           "headerless": 0
@@ -316,9 +316,25 @@
       {
         "start": 25.0,
         "phase": "bake",
-        "requests": 49,
-        "answered": 49,
-        "stable": 49,
+        "requests": 200,
+        "answered": 200,
+        "stable": 200,
+        "candidate": 0,
+        "other": 0,
+        "share": 0.0,
+        "failures": {
+          "5xx": 1,
+          "timeout": 0,
+          "transport": 0,
+          "headerless": 0
+        }
+      },
+      {
+        "start": 30.0,
+        "phase": "bake",
+        "requests": 52,
+        "answered": 52,
+        "stable": 52,
         "candidate": 0,
         "other": 0,
         "share": 0.0,
@@ -339,18 +355,18 @@
     "fingerprint_ok": true,
     "kb_ok": true,
     "kb": {
-      "delta": 2488.0,
-      "answers_200": 2247,
-      "needed": 2203
+      "delta": 2493.0,
+      "answers_200": 2451,
+      "needed": 2402
     },
-    "queries": 11.0,
+    "queries": 15.0,
     "queries_ok": true,
     "tracks_ok": true,
     "tracks": {
-      "stable": 1113.2,
-      "canary": 261.7,
-      "answers": 1049,
-      "needed": 945
+      "stable": 1400.9,
+      "canary": 27.1,
+      "answers": 1252,
+      "needed": 1127
     },
     "targets_ok": true
   }

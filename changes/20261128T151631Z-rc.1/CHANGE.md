@@ -1,21 +1,21 @@
 ---
 lab6_change:
-  id: CHG-20261128T150745Z
-  candidate: "itsmlab.local/lab6-candidate:1a9831b78701"
+  id: CHG-20261128T151631Z
+  candidate: "itsmlab.local/lab6-candidate:8dd898eb2075"
   stable: "ghcr.io/swasik/svcdesk-v2-seeded:2.0.0"
   strategy: canary
   change_type: standard
   risk: low
   rollback_plan: "Reset routing weights to 100 0 0 via Caddy admin API (or set flag svcdesk-2-1 to 0% off via flagd); svcdesk-stable 2.0.0 remains running throughout and absorbs 100% of traffic immediately."
-  started: 2026-11-28T15:07:45Z
-  finished: 2026-11-28T15:07:56Z
+  started: 2026-11-28T15:16:31Z
+  finished: 2026-11-28T15:16:47Z
   outcome: rolled-back
-  reason: "shadow (nginx, no user answers): latency failed - 22 of 81 canary searches were slower than 0.125s (27.16 %), above the 16.00 % threshold"
+  reason: "shadow (nginx, no user answers): canary throughput stalled - 37 searches arrived in the last 15 s, about 600 expected (hang detected)"
   actions:
-    - {at: 2026-11-28T15:07:46Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:1a9831b78701 at weight 0", autonomy: closed-loop}
-    - {at: 2026-11-28T15:07:46Z, action: "set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer", autonomy: closed-loop}
-    - {at: 2026-11-28T15:07:46Z, action: "read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
-    - {at: 2026-11-28T15:07:56Z, action: "set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again", autonomy: closed-loop}
+    - {at: 2026-11-28T15:16:32Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:8dd898eb2075 at weight 0", autonomy: closed-loop}
+    - {at: 2026-11-28T15:16:32Z, action: "set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer", autonomy: closed-loop}
+    - {at: 2026-11-28T15:16:32Z, action: "read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
+    - {at: 2026-11-28T15:16:47Z, action: "set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again", autonomy: closed-loop}
 ---
 # Change record
 

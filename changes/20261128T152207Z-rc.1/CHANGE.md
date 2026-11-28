@@ -1,21 +1,24 @@
 ---
 lab6_change:
-  id: CHG-20261128T150850Z
-  candidate: "itsmlab.local/lab6-candidate:868fbc68bac8"
+  id: CHG-20261128T152207Z
+  candidate: "itsmlab.local/lab6-candidate:8dd898eb2075"
   stable: "ghcr.io/swasik/svcdesk-v2-seeded:2.0.0"
-  strategy: canary
+  strategy: flag
   change_type: standard
   risk: low
   rollback_plan: "Reset routing weights to 100 0 0 via Caddy admin API (or set flag svcdesk-2-1 to 0% off via flagd); svcdesk-stable 2.0.0 remains running throughout and absorbs 100% of traffic immediately."
-  started: 2026-11-28T15:08:50Z
-  finished: 2026-11-28T15:09:02Z
+  started: 2026-11-28T15:22:07Z
+  finished: 2026-11-28T15:22:25Z
   outcome: rolled-back
-  reason: "shadow (nginx, no user answers): availability failed - 87 of 183 canary searches were 5xx (47.54 %), above the 10.00 % threshold"
+  reason: "flag step 1 (10 %): canary throughput stalled (0 searches completed in the last 10 s; hang detected)"
   actions:
-    - {at: 2026-11-28T15:08:51Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:868fbc68bac8 at weight 0", autonomy: closed-loop}
-    - {at: 2026-11-28T15:08:51Z, action: "set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer", autonomy: closed-loop}
-    - {at: 2026-11-28T15:08:51Z, action: "read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
-    - {at: 2026-11-28T15:09:02Z, action: "set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:08Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:8dd898eb2075 at weight 0", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:08Z, action: "set flag svcdesk-2-1 off: the candidate serves 2.0.0's path on every search (dark)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:08Z, action: "set weights 0/100: every user request goes to the candidate, which is dark (flag off)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:10Z, action: "set flag svcdesk-2-1 on for 10 % of searches", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:10Z, action: "read the flag step 1 (10 %) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
+    - {at: 2026-11-28T15:22:25Z, action: "set flag svcdesk-2-1 off for every search (roll back)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:22:25Z, action: "set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again", autonomy: closed-loop}
 ---
 # Change record
 

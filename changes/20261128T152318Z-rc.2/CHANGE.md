@@ -1,26 +1,25 @@
 ---
 lab6_change:
-  id: CHG-20261128T150529Z
-  candidate: "itsmlab.local/lab6-candidate:0cf130664392"
+  id: CHG-20261128T152318Z
+  candidate: "itsmlab.local/lab6-candidate:244ce714dbdf"
   stable: "ghcr.io/swasik/svcdesk-v2-seeded:2.0.0"
-  strategy: canary
+  strategy: flag
   change_type: standard
   risk: low
   rollback_plan: "Reset routing weights to 100 0 0 via Caddy admin API (or set flag svcdesk-2-1 to 0% off via flagd); svcdesk-stable 2.0.0 remains running throughout and absorbs 100% of traffic immediately."
-  started: 2026-11-28T15:05:29Z
-  finished: 2026-11-28T15:06:51Z
+  started: 2026-11-28T15:23:18Z
+  finished: 2026-11-28T15:24:17Z
   outcome: promoted
-  reason: "the candidate passed the shadow pre-gate and every weighted step within the gate thresholds"
+  reason: "the candidate passed every flag step within the gate thresholds; the flag is on for every search and the candidate serves every user request"
   actions:
-    - {at: 2026-11-28T15:05:30Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:0cf130664392 at weight 0", autonomy: closed-loop}
-    - {at: 2026-11-28T15:05:30Z, action: "set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer", autonomy: closed-loop}
-    - {at: 2026-11-28T15:05:30Z, action: "read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
-    - {at: 2026-11-28T15:05:45Z, action: "the shadow passed: the candidate answered the mirrored searches without a bad share, and no user request had reached it", autonomy: read-only}
-    - {at: 2026-11-28T15:05:45Z, action: "set weights 90/10: 10 % of user requests reach the candidate, 90 % stay on 2.0.0", autonomy: closed-loop}
-    - {at: 2026-11-28T15:05:45Z, action: "read the canary step 1 (10 %) baseline from Prometheus: 431 canary searches, 2 5xx, 430 at or under 0.125s", autonomy: read-only}
-    - {at: 2026-11-28T15:06:31Z, action: "set weights 50/50: 50 % of user requests reach the candidate, 50 % stay on 2.0.0", autonomy: closed-loop}
-    - {at: 2026-11-28T15:06:31Z, action: "read the canary step 2 (50 %) baseline from Prometheus: 771 canary searches, 2 5xx, 769 at or under 0.125s", autonomy: read-only}
-    - {at: 2026-11-28T15:06:51Z, action: "set weights 0/100: the candidate serves every user request (promote)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:23:19Z, action: "start svcdesk-canary with itsmlab.local/lab6-candidate:244ce714dbdf at weight 0", autonomy: closed-loop}
+    - {at: 2026-11-28T15:23:19Z, action: "set flag svcdesk-2-1 off: the candidate serves 2.0.0's path on every search (dark)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:23:19Z, action: "set weights 0/100: every user request goes to the candidate, which is dark (flag off)", autonomy: closed-loop}
+    - {at: 2026-11-28T15:23:21Z, action: "set flag svcdesk-2-1 on for 10 % of searches", autonomy: closed-loop}
+    - {at: 2026-11-28T15:23:22Z, action: "read the flag step 1 (10 %) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s", autonomy: read-only}
+    - {at: 2026-11-28T15:24:02Z, action: "set flag svcdesk-2-1 on for 50 % of searches", autonomy: closed-loop}
+    - {at: 2026-11-28T15:24:02Z, action: "read the flag step 2 (50 %) baseline from Prometheus: 125 canary searches, 0 5xx, 125 at or under 0.125s", autonomy: read-only}
+    - {at: 2026-11-28T15:24:17Z, action: "set flag svcdesk-2-1 on for 100 % of searches (promote)", autonomy: closed-loop}
 ---
 # Change record
 

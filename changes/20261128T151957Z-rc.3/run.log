@@ -1,0 +1,22 @@
+15:19:57 candidate itsmlab.local/lab6-candidate:66d6654b2606, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+15:19:57 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.98 under 0.125s (max burn 8); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+15:19:57 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+15:19:57 gate thresholds: 5xx share > 0.1, share slower than 0.125s > 0.16
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Starting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Started 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Healthy 
+15:19:58 svcdesk-canary runs itsmlab.local/lab6-candidate:66d6654b2606
+15:19:58 action [closed-loop] start svcdesk-canary with itsmlab.local/lab6-candidate:66d6654b2606 at weight 0
+15:19:58 shadow pre-gate: weights 0/0/100 - users are served by 2.0.0 through nginx, which mirrors a copy of every search to the candidate
+15:19:58 weights now 0 0 100
+15:19:58 action [closed-loop] set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer
+15:19:58 shadow (nginx, no user answers): baseline at 1795879196: 0 searches, 0 5xx, 0 at or under 0.125s
+15:19:58 action [read-only] read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s
+15:20:03 shadow (nginx, no user answers): 12 searches (150 needed), 0 5xx, 0 slow, 0 in the last 15 s; waiting
+15:20:08 weights now 100 0 0
+15:20:08 action [closed-loop] set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again
+15:20:08 record: /tmp/itsmlab6-nebuzd2i/run-3-rc.3/record/CHANGE.md
+15:20:08 outcome: rolled-back - shadow (nginx, no user answers): latency failed - 71 of 197 canary searches were slower than 0.125s (36.04 %), above the 16.00 % threshold (11 s)

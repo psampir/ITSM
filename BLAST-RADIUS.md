@@ -12,9 +12,10 @@ The baseline is the student Lab 3 SLO: availability 99 % over 28 days and latenc
 ladder boundary my histogram was designed around. With `max_burn_rate: 10` on availability a step fails above
 10 x (1 - 0.99) = 10 % 5xx, and with `max_burn_rate: 8` on latency above 8 x (1 - 0.98) = 16 % slower than 0.125 s;
 both are below the 20 % ceiling R-09 sets and well below the 30 % every errors or slow candidate reaches. The stable
-build's floor in the six fresh runs was 0.12 % 5xx (6 of 4,804 warm-up answers) and 0.37 % slower than 0.125 s, so a
-look needs at least 5 bad searches (and 6 slow ones) before it may fail a step: at that floor, five hits in the
-20-search minimum have a probability of roughly 1e-9, so the minimum cannot roll the honest candidate back by chance.
+build's floor in the fresh runs was 0.12 % 5xx (6 of the 4,804 warm-up answers of the four canary runs) and 0.37 %
+slower than 0.125 s, so a look needs at least 5 bad searches (and 6 slow ones) before it may fail a step: at that
+floor, five hits in the 20-search minimum have a probability of about 1e-10, so the minimum cannot roll the honest
+candidate back by chance.
 The gate snapshots the cumulative counters at the start of a phase and reads them every 5 s afterwards, so the shares
 are deltas over the phase.
 
@@ -25,8 +26,9 @@ above 25 % of the rate the current weight predicts, and in the shadow the hang m
 searches and failed at 16 s. The second is a 10 s stall detector added by this lab's action item: the loop keeps the
 total from the previous two looks, and if the total has not moved at all since the look 10 s ago (once `elapsed` is
 at least 15 s) then zero searches completed in two full scrapes and the step fails immediately, with
-`canary throughput stalled (0 searches completed in the last 10 s; hang detected)`. That cut the flag run's reaction
-delay from 15 s to 13 s of exposure. The pass additionally requires half the predicted throughput in the last 15 s,
+`canary throughput stalled (0 searches completed in the last 10 s; hang detected)`. In the practice runs it cut the
+flag hang's exposure from 58 headerless failures (14.5 s of traffic) to 53 (13 s). The pass additionally requires
+half the predicted throughput in the last 15 s,
 so a candidate that stopped just before the pass cannot promote on its old count. In the flag strategy the first
 10 % step raises `min_requests` to 125, above the 120 searches a hang can ever answer: a hang freezes at
 `dn = k <= 120` and can never satisfy the pass condition while the two rate guards fail it, and an honest candidate

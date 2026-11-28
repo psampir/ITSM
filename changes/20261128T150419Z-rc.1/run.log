@@ -1,0 +1,23 @@
+15:04:19 candidate itsmlab.local/lab6-candidate:011c94296ae1, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+15:04:19 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.98 under 0.125s (max burn 8); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+15:04:19 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+15:04:19 gate thresholds: 5xx share > 0.1, share slower than 0.125s > 0.16
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Starting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Started 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Healthy 
+15:04:20 svcdesk-canary runs itsmlab.local/lab6-candidate:011c94296ae1
+15:04:20 action [closed-loop] start svcdesk-canary with itsmlab.local/lab6-candidate:011c94296ae1 at weight 0
+15:04:20 shadow pre-gate: weights 0/0/100 - users are served by 2.0.0 through nginx, which mirrors a copy of every search to the candidate
+15:04:20 weights now 0 0 100
+15:04:20 action [closed-loop] set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer
+15:04:20 shadow (nginx, no user answers): baseline at 1795878258: 0 searches, 0 5xx, 0 at or under 0.125s
+15:04:20 action [read-only] read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s
+15:04:25 shadow (nginx, no user answers): 0 searches (150 needed), 0 5xx, 0 slow, 0 in the last 15 s; waiting
+15:04:30 shadow (nginx, no user answers): 40 searches (150 needed), 0 5xx, 0 slow, 0 in the last 15 s; waiting
+15:04:35 weights now 100 0 0
+15:04:35 action [closed-loop] set weights 100/0 (roll back): svcdesk-stable 2.0.0 serves every user request again
+15:04:35 record: /tmp/itsmlab6-d7f5s68l/run-1-rc.1/record/CHANGE.md
+15:04:35 outcome: rolled-back - shadow (nginx, no user answers): canary throughput stalled - 0 searches arrived in the last 15 s, about 600 expected (hang detected) (16 s)

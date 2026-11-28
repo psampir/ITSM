@@ -1,6 +1,6 @@
 # itsmlab.yaml - read by the checker (itsmlab) and by the wrappers itsmlab.sh / itsmlab.ps1.
-lab: 5                                   # the lab this repository is currently submitting
-baselines: {lab3: student}               # Lab 3 is my own implementation, not a published checkpoint
+lab: 6                                   # the lab this repository is currently submitting
+baselines: {lab3: student, lab4: student}  # Lab 3 and Lab 4 are my own implementations, not published checkpoints
 repository: "psampir/ITSM"               # your public GitHub repository, e.g. "jkowalski/itsm-svcdesk"
 submissions_repo: swasik/itsm-2026-submissions
 checker_image: ghcr.io/swasik/itsmlab:2026  # the course tag: leave it; a checker update is `docker pull` of this tag

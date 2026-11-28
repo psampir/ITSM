@@ -1,0 +1,38 @@
+15:11:07 candidate itsmlab.local/lab6-candidate:0cf130664392, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+15:11:07 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.98 under 0.125s (max burn 8); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+15:11:07 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+15:11:07 gate thresholds: 5xx share > 0.1, share slower than 0.125s > 0.16
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Starting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Started 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Healthy 
+15:11:08 svcdesk-canary runs itsmlab.local/lab6-candidate:0cf130664392
+15:11:08 action [closed-loop] start svcdesk-canary with itsmlab.local/lab6-candidate:0cf130664392 at weight 0
+15:11:08 flag svcdesk-2-1 on for 0 % of searches
+15:11:08 action [closed-loop] set flag svcdesk-2-1 off: the candidate serves 2.0.0's path on every search (dark)
+15:11:08 weights now 0 100 0
+15:11:08 action [closed-loop] set weights 0/100: every user request goes to the candidate, which is dark (flag off)
+15:11:10 flag svcdesk-2-1 on for 10 % of searches
+15:11:10 action [closed-loop] set flag svcdesk-2-1 on for 10 % of searches
+15:11:10 flag step 1 (10 %): baseline at 1795878668: 0 searches, 0 5xx, 0 at or under 0.125s
+15:11:10 action [read-only] read the flag step 1 (10 %) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s
+15:11:15 flag step 1 (10 %): 31 searches (20 needed), 0 5xx, 1 slow, 0 in the last 15 s; waiting
+15:11:20 flag step 1 (10 %): 51 searches (20 needed), 0 5xx, 1 slow, 34.556 in the last 15 s; waiting
+15:11:25 flag step 1 (10 %): 78 searches (20 needed), 0 5xx, 1 slow, 70.5 in the last 15 s; waiting
+15:11:30 flag step 1 (10 %): 99 searches (20 needed), 0 5xx, 1 slow, 72 in the last 15 s; waiting
+15:11:35 flag step 1 (10 %): 118 searches (20 needed), 1 5xx, 1 slow, 58.5 in the last 15 s; waiting
+15:11:41 flag step 1 (10 %) passed: 140 canary searches in 30s, 1 5xx, 2 slower than 0.125s, 60 in the last 15 s
+15:11:41 flag svcdesk-2-1 on for 50 % of searches
+15:11:41 action [closed-loop] set flag svcdesk-2-1 on for 50 % of searches
+15:11:41 flag step 2 (50 %): baseline at 1795878699: 140 searches, 1 5xx, 138 at or under 0.125s
+15:11:41 action [read-only] read the flag step 2 (50 %) baseline from Prometheus: 140 canary searches, 1 5xx, 138 at or under 0.125s
+15:11:46 flag step 2 (50 %): 28 searches (75 needed), 0 5xx, 0 slow, 75 in the last 15 s; waiting
+15:11:51 flag step 2 (50 %): 130 searches (75 needed), 0 5xx, 0 slow, 195 in the last 15 s; waiting
+15:11:56 flag step 2 (50 %): 230 searches (75 needed), 0 5xx, 0 slow, 303 in the last 15 s; waiting
+15:12:01 flag step 2 (50 %) passed: 328 canary searches in 20s, 0 5xx, 1 slower than 0.125s, 297 in the last 15 s
+15:12:01 flag svcdesk-2-1 on for 100 % of searches
+15:12:01 action [closed-loop] set flag svcdesk-2-1 on for 100 % of searches (promote)
+15:12:01 record: /tmp/itsmlab6-d7f5s68l/run-6-rc.2/record/CHANGE.md
+15:12:01 outcome: promoted - the candidate passed every flag step within the gate thresholds; the flag is on for every search and the candidate serves every user request (54 s)

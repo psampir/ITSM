@@ -1,0 +1,48 @@
+15:05:29 candidate itsmlab.local/lab6-candidate:0cf130664392, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+15:05:29 config: SLO window 28d; availability 0.99 (max burn 10); latency 0.98 under 0.125s (max burn 8); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+15:05:29 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+15:05:29 gate thresholds: 5xx share > 0.1, share slower than 0.125s > 0.16
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Starting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Started 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-038020d4-svcdesk-canary-1 Healthy 
+15:05:30 svcdesk-canary runs itsmlab.local/lab6-candidate:0cf130664392
+15:05:30 action [closed-loop] start svcdesk-canary with itsmlab.local/lab6-candidate:0cf130664392 at weight 0
+15:05:30 shadow pre-gate: weights 0/0/100 - users are served by 2.0.0 through nginx, which mirrors a copy of every search to the candidate
+15:05:30 weights now 0 0 100
+15:05:30 action [closed-loop] set weights 0/0/100: every user request is served by svcdesk-stable through the nginx shadow, which mirrors a copy of it to the candidate and discards the answer
+15:05:30 shadow (nginx, no user answers): baseline at 1795878328: 0 searches, 0 5xx, 0 at or under 0.125s
+15:05:30 action [read-only] read the shadow (nginx, no user answers) baseline from Prometheus: 0 canary searches, 0 5xx, 0 at or under 0.125s
+15:05:35 shadow (nginx, no user answers): 32 searches (150 needed), 0 5xx, 0 slow, 0 in the last 15 s; waiting
+15:05:40 shadow (nginx, no user answers): 231 searches (150 needed), 1 5xx, 1 slow, 290.3108 in the last 15 s; waiting
+15:05:45 shadow (nginx, no user answers) passed: 431 canary searches in 15s, 2 5xx, 1 slower than 0.125s, 491 in the last 15 s
+15:05:45 action [read-only] the shadow passed: the candidate answered the mirrored searches without a bad share, and no user request had reached it
+15:05:45 canary step 1/2: weights 90/10 for at least 45s
+15:05:45 weights now 90 10 0
+15:05:45 action [closed-loop] set weights 90/10: 10 % of user requests reach the candidate, 90 % stay on 2.0.0
+15:05:45 canary step 1 (10 %): baseline at 1795878343: 431 searches, 2 5xx, 430 at or under 0.125s
+15:05:45 action [read-only] read the canary step 1 (10 %) baseline from Prometheus: 431 canary searches, 2 5xx, 430 at or under 0.125s
+15:05:51 canary step 1 (10 %): 180 searches (150 needed), 0 5xx, 0 slow, 570 in the last 15 s; waiting
+15:05:56 canary step 1 (10 %): 200 searches (150 needed), 0 5xx, 0 slow, 300 in the last 15 s; waiting
+15:06:01 canary step 1 (10 %): 220 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:06 canary step 1 (10 %): 240 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:11 canary step 1 (10 %): 260 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:16 canary step 1 (10 %): 280 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:21 canary step 1 (10 %): 300 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:26 canary step 1 (10 %): 320 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:31 canary step 1 (10 %) passed: 340 canary searches in 46s, 0 5xx, 1 slower than 0.125s, 60 in the last 15 s
+15:06:31 canary step 2/2: weights 50/50 for at least 20s
+15:06:31 weights now 50 50 0
+15:06:31 action [closed-loop] set weights 50/50: 50 % of user requests reach the candidate, 50 % stay on 2.0.0
+15:06:31 canary step 2 (50 %): baseline at 1795878389: 771 searches, 2 5xx, 769 at or under 0.125s
+15:06:31 action [read-only] read the canary step 2 (50 %) baseline from Prometheus: 771 canary searches, 2 5xx, 769 at or under 0.125s
+15:06:36 canary step 2 (50 %): 20 searches (150 needed), 0 5xx, 0 slow, 60 in the last 15 s; waiting
+15:06:41 canary step 2 (50 %): 114 searches (150 needed), 0 5xx, 0 slow, 171 in the last 15 s; waiting
+15:06:46 canary step 2 (50 %): 214 searches (150 needed), 0 5xx, 0 slow, 291 in the last 15 s; waiting
+15:06:51 canary step 2 (50 %) passed: 314 canary searches in 20s, 0 5xx, 1 slower than 0.125s, 300 in the last 15 s
+15:06:51 weights now 0 100 0
+15:06:51 action [closed-loop] set weights 0/100: the candidate serves every user request (promote)
+15:06:51 record: /tmp/itsmlab6-d7f5s68l/run-2-rc.2/record/CHANGE.md
+15:06:51 outcome: promoted - the candidate passed the shadow pre-gate and every weighted step within the gate thresholds (82 s)
